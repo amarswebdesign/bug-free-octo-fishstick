@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro Task App</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+body{background:#0f172a;color:#fff;}
+.app{max-width:420px;margin:auto;min-height:100vh;background:#020617;}.header{padding:20px;background:linear-gradient(135deg,#2563eb,#3b82f6);} .header h2{font-size:20px;} .header p{font-size:12px;opacity:0.9;}
+
+.card{padding:15px;}
+
+/* AUTH */ #main{display:none;} .input{width:100%;padding:14px;margin:10px 0;border-radius:10px;border:none;background:#1e293b;color:#fff;} .btn{width:100%;padding:14px;border:none;border-radius:10px;background:#22c55e;color:#000;font-weight:600;margin-top:10px;cursor:pointer;}
+
+.tabs{display:flex;background:#1e293b;margin:10px;border-radius:10px;} .tab{flex:1;padding:10px;text-align:center;color:#94a3b8;cursor:pointer;} .active{background:#22c55e;color:#000;border-radius:10px;}
+
+/* HOME */ .balance{background:#1e293b;padding:15px;border-radius:12px;margin-bottom:10px;} .progress{background:#1e293b;height:8px;border-radius:10px;margin:10px 0;} .bar{height:100%;width:0%;background:#22c55e;border-radius:10px;} .reward{background:#1e293b;padding:15px;border-radius:12px;margin-top:10px;text-align:center;}
+
+/* TASK */ .task{background:#1e293b;padding:12px;border-radius:10px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;} .small{font-size:12px;color:#94a3b8;} .done{background:#16a34a !important;color:#fff;}
+
+/* NAV */ .nav{position:fixed;bottom:0;width:100%;max-width:420px;background:#020617;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #1e293b;} .nav div{font-size:12px;color:#94a3b8;cursor:pointer;}
+
+.page{display:none;} .show{display:block;} </style>
+
+</head>
+<body><div class="app"><!-- AUTH --><div id="auth">
+<div class="header"><h2>Welcome</h2><p>Login / Register</p></div>
+<div class="tabs">
+<div class="tab active" onclick="tab('reg')">Register</div>
+<div class="tab" onclick="tab('log')">Login</div>
+</div>
+<div class="card" id="reg">
+<input class="input" placeholder="Phone Number">
+<input class="input" placeholder="Password">
+<button class="btn" onclick="enter()">Register</button>
+</div>
+<div class="card" id="log" style="display:none;">
+<input class="input" placeholder="Phone Number">
+<input class="input" placeholder="Password">
+<button class="btn" onclick="enter()">Login</button>
+</div>
+</div><!-- MAIN --><div id="main"><!-- HOME --><div id="home" class="page show">
+<div class="header"><h2>Dashboard</h2><p>Complete tasks to earn rewards</p></div>
+<div class="card">
+<div class="balance">
+<h3>Balance</h3>
+<h1>₹0.00</h1>
+</div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<p id="count">0 / 5 Tasks Completed</p>
+<div class="reward">
+<h3>Reward ₹300</h3>
+<p class="small">Complete all tasks to unlock</p>
+<button class="btn" id="claim" disabled>Claim</button>
+</div>
+</div>
+</div><!-- TASK --><div id="task" class="page">
+<div class="header"><h2>Tasks</h2><p>Finish all tasks</p></div>
+<div class="card" id="tasklist"></div>
+</div><!-- PROFILE --><div id="profile" class="page">
+<div class="header"><h2>Profile</h2></div>
+<div class="card">
+<p><b>UID:</b> 7839201</p>
+<p><b>Phone:</b> 9999999999</p>
+</div>
+</div><div class="nav">
+<div onclick="show('home')">Home</div>
+<div onclick="show('task')">Task</div>
+<div onclick="show('profile')">Profile</div>
+</div></div>
+</div><script>
+let tasks=[false,false,false,false,false];
+let links=[
+"https://t.me/+oU-QbbREjx81NzE1",
+"https://t.me/+oU-QbbREjx81NzE1",
+"https://t.me/+oU-QbbREjx81NzE1",
+"https://t.me/+oU-QbbREjx81NzE1",
+"https://t.me/+oU-QbbREjx81NzE1"
+];
+
+function tab(t){
+reg.style.display=t==='reg'?'block':'none';
+log.style.display=t==='log'?'block':'none';
+}
+function enter(){auth.style.display='none';main.style.display='block';renderTasks();}
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));document.getElementById(id).classList.add('show');}
+
+function renderTasks(){
+let html='';
+tasks.forEach((t,i)=>{
+html+=`<div class="task">
+<div>
+<div>Join Channel ${i+1}</div>
+<div class="small">Reward ₹60</div>
+</div>
+<button class="btn ${t?'done':''}" onclick="join(${i})">${t?'Completed':'Start'}</button>
+</div>`;
+});
+document.getElementById('tasklist').innerHTML=html;
+update();
+}
+
+function join(i){
+window.open(links[i],'_blank');
+if(!tasks[i]){tasks[i]=true;renderTasks();}
+}
+
+function update(){
+let c=tasks.filter(x=>x).length;
+count.innerText=c+" / 5 Tasks Completed";
+bar.style.width=(c/5*100)+"%";
+if(c===5){claim.disabled=false;}
+}
+</script></body>
+</html>
